@@ -1,0 +1,19 @@
+{
+  "name": "ht-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "packages/apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n client,server -c auto \"cd packages/apps/ht-client && bun run ios\" \"cd packages/apps/ht-server && bun run dev\"",
+    "dev:ios": "concurrently -n client,server -c auto \"cd packages/apps/ht-client && bun run ios\" \"cd packages/apps/ht-server && bun run dev\"",
+    "dev:android": "concurrently -n client,server -c auto \"cd packages/apps/ht-client && bun run android\" \"cd packages/apps/ht-server && bun run dev\"",
+    "dev:web": "concurrently -n client,server -c auto \"cd packages/apps/ht-client && bun run web\" \"cd packages/apps/ht-server && bun run dev\""
+  },
+  "dependencies": {
+    "react-native": "0.79.5",
+    "concurrently": "^9.1.2"
+  }
+}
